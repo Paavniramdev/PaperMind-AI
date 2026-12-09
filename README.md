@@ -1,181 +1,270 @@
 # 🧠 PaperMind AI
 
-### Understand Research. Discover Connections. Think Beyond the Paper.
+### Research is complex. Understanding it shouldn't be.
 
-\<p align="center">   \<strong>An intelligent research-paper understanding and semantic retrieval system.\</strong>   \<br />   Turning complex scientific documents into searchable, structured, evidence-grounded knowledge. \</p>
+**An AI-powered research paper understanding and semantic retrieval engine.**
 
-\<p align="center">   \<img src="[https://img.shields.io/badge/Project-AI%20%2F%20ML-ec4899?style=for-the-badge](https://img.shields.io/badge/Project-AI%20%2F%20ML-ec4899?style=for-the-badge)" />   \<img src="[https://img.shields.io/badge/Status-Active%20Development-f9a8d4?style=for-the-badge](https://img.shields.io/badge/Status-Active%20Development-f9a8d4?style=for-the-badge)" />   \<img src="[https://img.shields.io/badge/Python-Backend-3776AB?style=for-the-badge&logo=python&logoColor=white](https://img.shields.io/badge/Python-Backend-3776AB?style=for-the-badge\&logo=python\&logoColor=white)" />   \<img src="[https://img.shields.io/badge/Research-NLP%20%7C%20RAG-8b5cf6?style=for-the-badge](https://img.shields.io/badge/Research-NLP%20%7C%20RAG-8b5cf6?style=for-the-badge)" /> \</p>
+PaperMind AI is an evolving research intelligence system designed to transform scientific PDFs into structured, searchable knowledge. Its goal is to help researchers discover relevant information, explore connections between ideas, and trace answers back to their original sources.
 
----
+<p align="center">
+  <img src="https://img.shields.io/badge/Domain-AI%20%7C%20NLP-8B5CF6?style=for-the-badge" alt="AI and NLP" />
+  <img src="https://img.shields.io/badge/Focus-Research%20Intelligence-EC4899?style=for-the-badge" alt="Research Intelligence" />
+  <img src="https://img.shields.io/badge/Status-Active%20Development-0EA5E9?style=for-the-badge" alt="Active Development" />
+  <img src="https://img.shields.io/badge/Python-3.11%2B-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.11+" />
+</p>
 
-## ✨ The Big Idea
-
-Scientific knowledge is growing faster than anyone can read it.
-
-A single research paper can contain dozens of pages, mathematical expressions, complex figures, multiple columns, technical terminology and references to hundreds of other ideas.
-
-Traditional keyword search often fails to capture what a researcher actually means.
-
-**PaperMind AI is being built to bridge that gap.**
-
-It aims to transform scientific PDFs into structured, searchable knowledge so users can explore concepts, retrieve relevant evidence, understand research findings and navigate papers with confidence.
-
-> Not just searching for words. Understanding the ideas behind them.
+<p align="center">
+  <strong>Search beyond keywords. Discover the knowledge within research.</strong>
+</p>
 
 ---
 
-## 🎯 The Problem We're Solving
+## 🔍 The Problem
 
-Imagine trying to answer:
+Scientific knowledge is growing faster than researchers can manually explore it.
 
-- Which papers discuss a particular machine-learning technique?
-- How does one research paper differ from another?
-- Where exactly does a paper support a particular claim?
-- Which sections explain a specific methodology?
-- Can I find relevant research even when authors use different terminology?
+Finding useful information across research papers often means:
 
-A basic PDF search engine is not enough.
+- Searching with exact keywords and missing conceptually related papers.
+- Reading lengthy PDFs to locate a single relevant passage.
+- Comparing methodologies and findings across multiple studies.
+- Losing context when extracting text from complex, multi-column documents.
+- Struggling to verify where an answer originated.
 
-PaperMind AI is designed around a more complete research workflow:
+Traditional document search is often not enough.
 
-\<details>
-\<summary>\<strong>🔍 From raw research papers to meaningful answers\</strong>\</summary>
+**PaperMind AI aims to bridge the gap between finding a research paper and understanding the knowledge inside it.**
 
-1. **Document understanding:** Extract text while preserving page structure and layout.
-2. **Structural analysis:** Identify reading order, columns, headings and document regions.
-3. **Intelligent chunking:** Create meaningful chunks without unnecessarily separating related ideas.
-4. **Semantic representation:** Convert text into embeddings that capture meaning.
-5. **Hybrid retrieval:** Combine semantic and lexical search to improve relevant results.
-6. **Evidence-grounded generation:** Generate answers supported by retrieved passages and page references.
-7. **Evaluation:** Measure retrieval quality and improve the system using reproducible experiments.
+## ✨ What PaperMind AI Is Building
 
-\</details>
+| Capability               | Intended functionality                             |
+| ------------------------ | -------------------------------------------------- |
+| 📄 Document intelligence | Validate and process scientific PDFs               |
+| 🧩 Layout understanding  | Preserve columns, reading order and page structure |
+| 🧠 Semantic search       | Retrieve passages based on meaning                 |
+| 🔎 Hybrid retrieval      | Combine vector and keyword search                  |
+| 🎯 Reranking             | Improve the relevance of retrieved passages        |
+| 💬 Research assistance   | Generate answers grounded in retrieved evidence    |
+| 📍 Source traceability   | Link answers to their originating pages            |
+
+*These represent the target capabilities. Implementation is progressing milestone by milestone.*
 
 ---
 
-## 🏗️ System Architecture
+## 🏛️ System Architecture
 
-The project follows a modular, milestone-driven architecture.
+The target architecture follows a document-processing and retrieval pipeline.
 
 ```mermaid
 flowchart TD
-    A["📄 Scientific PDF"] --> B["Document Validation"]
+    A["📄 Scientific PDFs"] --> B["Document Ingestion"]
     B --> C["Layout Analysis"]
     C --> D["Structure Extraction"]
     D --> E["Structure-Aware Chunking"]
-    E --> F["Embedding Generation"]
-    F --> G["Vector Index"]
 
-    E --> H["BM25 Index"]
-    G --> I["Hybrid Retrieval"]
-    H --> I
-    I --> J["Reranking"]
-    J --> K["LLM Context Assembly"]
-    K --> L["Evidence-Grounded Answer"]
-    L --> M["Page-Level Citations"]
+    E --> F["Semantic Embeddings"]
+    E --> G["BM25 Keyword Index"]
 
-    N["Evaluation Dataset"] --> O["Retrieval Metrics"]
-    I --> O
-    J --> O
+    F --> H["FAISS Vector Index"]
+    G --> I["Keyword Retrieval"]
+
+    H --> J["Hybrid Retrieval"]
+    I --> J
+
+    J --> K["Cross-Encoder Reranking"]
+    K --> L["LLM Context Assembly"]
+    L --> M["Evidence-Grounded Answers"]
+    M --> N["📍 Page-Level Citations"]
+
+    classDef input fill:#EDE9FE,stroke:#7C3AED,color:#312E81
+    classDef processing fill:#DBEAFE,stroke:#2563EB,color:#1E3A8A
+    classDef retrieval fill:#FCE7F3,stroke:#DB2777,color:#831843
+    classDef output fill:#DCFCE7,stroke:#16A34A,color:#14532D
+
+    class A input
+    class B,C,D,E processing
+    class F,G,H,I,J,K retrieval
+    class L,M,N output
 ```
 
-### Core engineering principles
+\<sub>Target system design — not every component is implemented yet.\</sub>
 
-- Preserve document structure instead of treating every PDF as plain text.
-- Keep source-page information available throughout processing.
-- Prefer deterministic and testable ingestion logic.
-- Evaluate retrieval quality instead of relying only on subjective examples.
-- Keep the system modular so individual components can be improved independently.
+### The engineering pipeline
 
----
-
-## 🧰 Technology Stack
-
-| Layer             | Technologies                                |
-| ----------------- | ------------------------------------------- |
-| Programming       | Python                                      |
-| PDF Processing    | PyMuPDF                                     |
-| Backend           | FastAPI                                     |
-| Embeddings        | Sentence Transformers                       |
-| Vector Search     | FAISS                                       |
-| Retrieval         | BM25, Hybrid Search, Reciprocal Rank Fusion |
-| Reranking         | Cross-Encoder                               |
-| LLM Integration   | LangChain and LLM APIs                      |
-| Frontend          | React                                       |
-| Testing & Quality | Pytest, Ruff, Mypy                          |
-| Version Control   | Git and GitHub                              |
-
-*Technologies represent the planned and selected project stack; individual components are introduced as their milestones are implemented.*
+1. **Ingest:** Validate scientific PDFs and extract document content.
+2. **Understand:** Analyze page geometry, columns and reading order.
+3. **Structure:** Identify meaningful document elements.
+4. **Chunk:** Create context-preserving passages.
+5. **Represent:** Generate semantic embeddings.
+6. **Retrieve:** Combine semantic and lexical search.
+7. **Rank:** Reorder results using relevance scoring.
+8. **Explain:** Generate evidence-grounded answers with source references.
 
 ---
 
-## 🔬 Engineering Beyond the Demo
+## 🔬 Engineering Beyond a Basic PDF Chatbot
 
-PaperMind AI is being developed with an emphasis on measurable engineering decisions.
+PaperMind AI is built around one principle:
 
-### 1. Layout-aware PDF ingestion
+> Every important engineering decision should be measurable.
 
-PDFs are not ordinary text files. Reading order can break when documents contain multiple columns, figures, equations, footers or spanning headings.
+### 01. Layout-aware document intelligence
 
-The ingestion pipeline is being designed to preserve:
+Scientific PDFs are not ordinary text documents. They contain:
 
-- Page-level text and bounding boxes.
 - Single-column and multi-column layouts.
-- Full-width and spanning content.
-- Ambiguous document regions.
-- Reading order and source-page references.
+- Equations, tables and figures.
+- Section headings and spanning blocks.
+- Footers, page numbers and references.
+- Complex reading-order relationships.
 
-### 2. Retrieval quality evaluation
+The ingestion pipeline is being designed to preserve text, geometry, page boundaries and meaningful reading order rather than treating the PDF as an unstructured string.
 
-A retrieval system should be measured, not just demonstrated.
+### 02. Semantic understanding
 
-The project uses a research-oriented evaluation approach involving metrics such as:
+The planned embedding pipeline will represent research passages as numerical vectors, enabling retrieval based on conceptual similarity rather than exact keyword overlap.
 
-| Metric       | What it measures                                     |
-| ------------ | ---------------------------------------------------- |
-| Precision\@K | How many retrieved results are relevant              |
-| Recall\@K    | How many relevant results are successfully retrieved |
-| NDCG\@K      | How well relevant results are ranked                 |
-| MRR          | How highly the first relevant result appears         |
+### 03. Hybrid information retrieval
 
-### 3. Experiment-driven development
+The target retrieval system combines:
 
-Rather than selecting algorithms based on assumptions, PaperMind AI uses controlled experiments to investigate:
+- Dense vector retrieval using FAISS.
+- Lexical retrieval using BM25.
+- Reciprocal Rank Fusion (RRF).
+- Cross-encoder reranking.
 
-- Embedding model performance.
-- Chunking strategies.
-- Document layout behavior.
-- Retrieval configurations.
-- Ranking and reranking quality.
+This approach aims to balance semantic relevance with exact technical terminology.
 
-The objective is simple:
+### 04. Evidence-grounded generation
 
-**Understand → Experiment → Measure → Improve → Explain.**
+Retrieved passages will provide the context for answer generation. Page-level source information is intended to make answers easier to inspect and verify.
 
----
+### 05. Retrieval evaluation
 
-## 📊 Development Progress
+Retrieval quality will be assessed using established information-retrieval metrics.
 
-PaperMind AI is actively being developed through defined milestones.
-
-| Milestone | Focus                                   | Status                         |
-| --------- | --------------------------------------- | ------------------------------ |
-| M0        | Project foundation and tooling          | Completed                      |
-| M1.1      | PDF ingestion foundation and validation | Implemented                    |
-| M1.2      | Layout reconnaissance and experiments   | Completed with corrective pass |
-| M1.3      | Layout parser and reading order         | Next                           |
-| M1.4      | Metadata and document structure         | Planned                        |
-| M1.5      | Structure-aware chunking                | Planned                        |
-| M1.6      | Ingestion hardening and integration     | Planned                        |
-| M2        | Embeddings and vector indexing          | Planned                        |
-| M3        | Backend API                             | Planned                        |
-| M4        | Retrieval-augmented generation          | Planned                        |
-
-*Milestone completion is subject to implementation review and verification.*
+| Metric       | What it measures                                      |
+| ------------ | ----------------------------------------------------- |
+| Precision\@K | How many retrieved results are relevant               |
+| Recall\@K    | How many relevant results were retrieved              |
+| NDCG\@K      | Quality of ranking, accounting for relevance position |
+| MRR          | Rank of the first relevant result                     |
 
 ---
 
-## 🗂️ Project Structure
+## 🧪 Research & Experiments
+
+PaperMind AI uses experiments to guide implementation decisions instead of relying on assumptions.
+
+### Initial PDF layout reconnaissance
+
+The first layout reconnaissance experiment examined a corpus of scientific PDF documents.
+
+| Measurement                |    Result |
+| -------------------------- | --------: |
+| PDF documents              |    **17** |
+| Total pages                |   **251** |
+| Extracted text blocks      | **8,015** |
+| Image blocks               |   **821** |
+| Embedded PDF image objects |   **483** |
+| Manually inspected pages   |    **16** |
+
+### What was investigated?
+
+- Single-column versus multi-column layouts.
+- Reading-order behavior.
+- Spanning and ambiguous text blocks.
+- Image-only and scanned-document detection.
+- Layout-classification parameter trade-offs.
+- Preservation of extracted text and page geometry.
+
+### Experimental principle
+
+The measurements describe this specific experimental corpus. They are not claims of general parsing accuracy.
+
+The project follows a repeatable development cycle:
+
+```mermaid
+flowchart LR
+    A["Understand"] --> B["Experiment"]
+    B --> C["Measure"]
+    C --> D["Improve"]
+    D --> E["Explain"]
+    E --> A
+
+    classDef step fill:#FCE7F3,stroke:#DB2777,color:#831843
+    class A,B,C,D,E step
+```
+
+---
+
+## 🛠️ Technology Stack
+
+| Area                   | Technology             |
+| ---------------------- | ---------------------- |
+| Programming language   | Python                 |
+| PDF processing         | PyMuPDF                |
+| Backend framework      | FastAPI                |
+| Embedding models       | Sentence Transformers  |
+| Vector indexing        | FAISS                  |
+| Lexical retrieval      | BM25                   |
+| Hybrid retrieval       | Reciprocal Rank Fusion |
+| Reranking              | Cross-Encoder          |
+| LLM orchestration      | LangChain              |
+| Frontend               | React                  |
+| Testing                | Pytest                 |
+| Formatting and linting | Ruff                   |
+| Static type checking   | Mypy                   |
+| Version control        | Git and GitHub         |
+
+\<sub>The stack includes planned technologies that will be integrated in later milestones. It should not be interpreted as a list of currently completed integrations.\</sub>
+
+---
+
+## 🗺️ Development Roadmap
+
+The project is being developed incrementally, with a focus on correctness, testing and measurable progress.
+
+```mermaid
+flowchart TD
+    M0["M0 · Project Foundation<br/>Completed"]
+    M11["M1.1 · PDF Ingestion Foundation<br/>Implemented"]
+    M12["M1.2 · Layout Reconnaissance<br/>Completed"]
+    M13["M1.3 · Layout Parser<br/>Next"]
+    M14["M1.4 · Metadata & Structure<br/>Planned"]
+    M15["M1.5 · Structure-Aware Chunking<br/>Planned"]
+    M16["M1.6 · Hardening & Integration<br/>Planned"]
+    M2["M2 · Embeddings & Vector Indexing<br/>Planned"]
+    M3["M3 · Backend API<br/>Planned"]
+    M4["M4 · Retrieval-Augmented Generation<br/>Planned"]
+
+    M0 --> M11 --> M12 --> M13 --> M14 --> M15 --> M16 --> M2 --> M3 --> M4
+
+    classDef done fill:#DCFCE7,stroke:#16A34A,color:#14532D
+    classDef next fill:#FEF3C7,stroke:#D97706,color:#78350F
+    classDef planned fill:#E5E7EB,stroke:#6B7280,color:#374151
+
+    class M0,M11,M12 done
+    class M13 next
+    class M14,M15,M16,M2,M3,M4 planned
+```
+
+| Milestone | Scope                               | Status        |
+| --------- | ----------------------------------- | ------------- |
+| M0        | Project foundation and tooling      | ✅ Completed   |
+| M1.1      | PDF ingestion foundation            | ✅ Implemented |
+| M1.2      | Layout reconnaissance experiments   | ✅ Completed   |
+| M1.3      | Layout parser and reading order     | 🔄 Next       |
+| M1.4      | Metadata and document structure     | 📋 Planned    |
+| M1.5      | Structure-aware chunking            | 📋 Planned    |
+| M1.6      | Ingestion hardening and integration | 📋 Planned    |
+| M2        | Embeddings and vector indexing      | 📋 Planned    |
+| M3        | Backend API                         | 📋 Planned    |
+| M4        | Retrieval-augmented generation      | 📋 Planned    |
+
+---
+
+## 📂 Repository Structure
 
 ```text
 PaperMind-AI/
@@ -184,9 +273,6 @@ PaperMind-AI/
 │   ├── app/
 │   │   └── core/
 │   │       └── ingestion/
-│   │           ├── validator.py
-│   │           ├── parser.py
-│   │           └── layout.py
 │   │
 │   └── tests/
 │
@@ -196,16 +282,14 @@ PaperMind-AI/
 │       ├── layout_probe.py
 │       ├── EXPERIMENT_PLAN.md
 │       ├── FINDINGS.md
+│       ├── manual_reading_order_annotations.json
 │       └── results/
 │
 ├── docs/
 │   └── M1_ARCHITECTURE.md
 │
-├── .gitignore
 └── README.md
 ```
-
-*The repository structure evolves as new milestones are implemented.*
 
 ---
 
@@ -215,107 +299,72 @@ PaperMind-AI/
 
 - Python 3.11+
 - Git
-- Windows, Linux or macOS
+- Windows PowerShell (commands below use PowerShell syntax)
 
-### Clone the repository
+### 1. Clone the repository
 
-```bash
+```powershell
 git clone https://github.com/Paavniramdev/PaperMind-AI.git
-
 cd PaperMind-AI
 ```
 
-### Set up the backend environment
+### 2. Create a virtual environment
 
-```bash
+```powershell
 cd backend
-
 python -m venv .venv
 ```
 
-**Windows PowerShell:**
+### 3. Activate the environment
 
 ```powershell
 .\.venv\Scripts\Activate.ps1
 ```
 
-**Linux / macOS:**
+### 4. Install development dependencies
 
-```bash
-source .venv/bin/activate
-```
-
-Install dependencies using the project's dependency configuration:
-
-```bash
+```powershell
 pip install -e ".[dev]"
 ```
 
-Run the test suite:
+### 5. Run the test suite
 
-```bash
+```powershell
 pytest -q
 ```
 
-*Setup instructions will expand as the backend and application interfaces become available. The project is currently under active development.*
+*PaperMind AI is under active development. Full application usage instructions will be added as the API and user interface become available.*
 
 ---
 
-## 🧪 Research & Experimentation
+## 🆚 PaperMind AI's Direction
 
-The `experiments/` directory contains reproducible investigations into scientific PDF processing.
-
-Current research includes:
-
-- Layout reconnaissance across 17 scientific PDF documents.
-- Analysis of 251 pages and 8,015 extracted text blocks.
-- Image-block and embedded-image measurements.
-- Multi-axis layout parameter experiments.
-- Manual reading-order inspection across 16 selected pages.
-- Reproducibility and integrity checks.
-
-These measurements describe the experimental corpus; they are not claims of general-purpose PDF parsing accuracy.
+| Traditional PDF Search      | PaperMind AI's Direction       |
+| --------------------------- | ------------------------------ |
+| Exact keyword matching      | Semantic understanding         |
+| PDFs treated as plain text  | Layout-aware processing        |
+| Isolated search results     | Hybrid retrieval and reranking |
+| Manual source navigation    | Page-level evidence references |
+| Limited quality measurement | Experiment-driven evaluation   |
 
 ---
 
-## 🛡️ Design Philosophy
+## 🔮 Long-Term Vision
 
-PaperMind AI is guided by five principles:
+The goal is to build more than another PDF search tool.
 
-**1. Evidence over assumptions**
-Every major design decision should have a technical reason or experimental result.
+PaperMind AI aims to become an intelligent research companion — a system that helps people navigate scientific literature, discover connections between ideas, compare findings and understand the evidence behind research.
 
-**2. Structure over raw text**
-Scientific documents contain meaningful layout information that should not be discarded.
-
-**3. Accuracy over appearance**
-A convincing demo is not a substitute for reliable retrieval and grounded answers.
-
-**4. Reproducibility over guesswork**
-Experiments, metrics and engineering decisions should be documented.
-
-**5. Modularity over unnecessary complexity**
-Each component should have a clear responsibility and be independently testable.
+**Finding information is useful. Understanding it is powerful.**
 
 ---
 
-## 🔮 What's Next?
-
-The immediate focus is a robust layout parser that can understand the structure and reading order of scientific PDFs.
-
-From there, the project will progress toward structure-aware chunking, local semantic embeddings, hybrid retrieval, reranking and evidence-grounded research assistance.
-
-The long-term vision is to make scientific knowledge easier to navigate, connect and understand.
-
----
-
-## 👩‍💻 Author
+## 👩‍💻 About the Author
 
 **Paavni Ramdev**
+Computer Science Engineering — Artificial Intelligence & Machine Learning
 
-Computer Science Engineering — AI & Machine Learning
-
-Interested in Artificial Intelligence, Machine Learning, NLP, Information Retrieval and building practical AI systems.
+Interested in Artificial Intelligence, Machine Learning, NLP, information retrieval and building intelligent software systems.
 
 - GitHub: [@Paavniramdev](https://github.com/Paavniramdev)
 - Project: [PaperMind AI](https://github.com/Paavniramdev/PaperMind-AI)
@@ -323,9 +372,5 @@ Interested in Artificial Intelligence, Machine Learning, NLP, Information Retrie
 ---
 
 \<p align="center">
-&#x20; \<strong>PaperMind AI\</strong>
-&#x20; \<br />
-&#x20; \<em>Making research easier to explore, one paper at a time.\</em>
-&#x20; \<br />\<br />
-&#x20; ⭐ If you find this project interesting, consider starring the repository!
+&#x20; \<strong>⭐ If you find PaperMind AI interesting, consider giving the repository a star.\</strong>
 \</p>
