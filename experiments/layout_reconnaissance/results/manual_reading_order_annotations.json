@@ -1,0 +1,526 @@
+{
+  "experiment_id": "EXP-M1.2",
+  "annotation_version": "1.0",
+  "methodology": {
+    "description": "Stratified manual inspection of 16 deterministic pages across two_column (5), single_column (6), and mixed_layout (5), mixing heuristic-flagged and non-flagged pages.",
+    "how_produced": "Every PyMuPDF block (index, normalized bbox [nx0, ny0, nx1, ny1], text snippet) and geometric page layout was inspected directly from corpus PDFs and compared against baseline_ungated and conservative_gated_with_footer simulations from layout_probe.py.",
+    "discrepancy_taxonomy": [
+      "semantic_prose_error",
+      "footer_page_number_movement",
+      "figure_label_movement",
+      "equation_fragment_reordering",
+      "table_cell_reordering",
+      "author_affiliation_reordering",
+      "margin_watermark_movement"
+    ],
+    "scope_limitation": "This 16-page sample measures qualitative failure taxonomy on selected pages and must not be extrapolated as full-corpus reading-order accuracy across all 251 pages."
+  },
+  "sample_pages": [
+    {
+      "doc_id": "arxiv_1502_03167",
+      "category": "two_column",
+      "page_number": 1,
+      "heuristic_flagged_single_col_inversion": false,
+      "annotation_confidence": "high",
+      "block_count": 34,
+      "layout_summary": "Title (#1,#2 spanning), 2-col authors (#3,#4), vertical arXiv stamp (#0), 2-col Abstract/Intro prose with split math (#5..18 left, #19..32 right), centered footer (#33).",
+      "expected_key_sequence_notes": "Title (#1,#2) -> Authors (#3,#4) -> Left Col (#5,#6,#7,#8,#9..14,#15,#16..18) -> Right Col (#19..32) -> Footer (#33); Margin stamp (#0) separated from prose.",
+      "simulated_baseline_order": [1, 2, 3, 5, 6, 0, 7, 8, 12, 11, 14, 9, 10, 13, 15, 17, 16, 18, 33, 4, 19, 20, 21, 22, 23, 24, 25, 28, 30, 26, 27, 31, 29, 32],
+      "simulated_gated_footer_order": [1, 2, 3, 5, 6, 0, 7, 8, 12, 11, 14, 9, 10, 13, 15, 17, 16, 18, 4, 19, 20, 21, 22, 23, 24, 25, 28, 30, 26, 27, 31, 29, 32, 33],
+      "baseline_discrepancies": {
+        "semantic_prose_error": 0,
+        "footer_page_number_movement": 1,
+        "figure_label_movement": 0,
+        "equation_fragment_reordering": 1,
+        "table_cell_reordering": 0,
+        "author_affiliation_reordering": 1,
+        "margin_watermark_movement": 1
+      },
+      "gated_footer_discrepancies": {
+        "semantic_prose_error": 0,
+        "footer_page_number_movement": 0,
+        "figure_label_movement": 0,
+        "equation_fragment_reordering": 1,
+        "table_cell_reordering": 0,
+        "author_affiliation_reordering": 1,
+        "margin_watermark_movement": 1
+      },
+      "notes": "Baseline captures centered footer '1' (#33) as left and places it between Left col bottom and Right col top (#4). Footer tagging fixes #33; right-column author #4 still follows Left col."
+    },
+    {
+      "doc_id": "arxiv_1502_03167",
+      "category": "two_column",
+      "page_number": 11,
+      "heuristic_flagged_single_col_inversion": true,
+      "annotation_confidence": "high",
+      "block_count": 10,
+      "layout_summary": "Full-width Inception Table 5 header/body (#0..7) + caption (#8) + footer (#9).",
+      "expected_key_sequence_notes": "Row-wise table blocks (#0,#2,#3,#5,#6,#1,#4,#7) -> Caption (#8) -> Footer (#9).",
+      "simulated_baseline_order": [3, 0, 2, 1, 5, 6, 4, 7, 8, 9],
+      "simulated_gated_footer_order": [0, 2, 3, 5, 6, 4, 1, 7, 8, 9],
+      "baseline_discrepancies": {
+        "semantic_prose_error": 0,
+        "footer_page_number_movement": 0,
+        "figure_label_movement": 0,
+        "equation_fragment_reordering": 0,
+        "table_cell_reordering": 1,
+        "author_affiliation_reordering": 0,
+        "margin_watermark_movement": 0
+      },
+      "gated_footer_discrepancies": {
+        "semantic_prose_error": 0,
+        "footer_page_number_movement": 0,
+        "figure_label_movement": 0,
+        "equation_fragment_reordering": 0,
+        "table_cell_reordering": 0,
+        "author_affiliation_reordering": 0,
+        "margin_watermark_movement": 0
+      },
+      "notes": "Baseline splits Table 5 header #3 above #0,#2 and separates left/right table headers; conservative gate triggers fallback to top-to-bottom row order."
+    },
+    {
+      "doc_id": "arxiv_1512_03385",
+      "category": "two_column",
+      "page_number": 4,
+      "heuristic_flagged_single_col_inversion": false,
+      "annotation_confidence": "high",
+      "block_count": 120,
+      "layout_summary": "Left column is Figure 3 network diagram (#0..107 + caption #109); Right column is dense prose (#110..118); centered footer (#119).",
+      "expected_key_sequence_notes": "Figure 3 + Caption (#0..109) cleanly separated from Right col prose (#110..118) -> Footer (#119).",
+      "baseline_has_footer_between_cols": true,
+      "baseline_discrepancies": {
+        "semantic_prose_error": 0,
+        "footer_page_number_movement": 1,
+        "figure_label_movement": 1,
+        "equation_fragment_reordering": 0,
+        "table_cell_reordering": 0,
+        "author_affiliation_reordering": 0,
+        "margin_watermark_movement": 0
+      },
+      "gated_footer_discrepancies": {
+        "semantic_prose_error": 1,
+        "footer_page_number_movement": 0,
+        "figure_label_movement": 1,
+        "equation_fragment_reordering": 0,
+        "table_cell_reordering": 0,
+        "author_affiliation_reordering": 0,
+        "margin_watermark_movement": 0
+      },
+      "notes": "Critical trade-off: conservative_two_col produces a false negative (gate_cons=False) because Left column contains <40-char diagram boxes instead of >=40-char prose, interleaving Right-column paragraphs (#110..118) inside Figure 3!"
+    },
+    {
+      "doc_id": "arxiv_1608_06993",
+      "category": "two_column",
+      "page_number": 1,
+      "heuristic_flagged_single_col_inversion": false,
+      "annotation_confidence": "high",
+      "block_count": 31,
+      "layout_summary": "Title (#0 spanning), 3-column centered authors (#1..12), vertical arXiv watermark (#30), Left col Abstract/Intro (#13..18), Right col Figure 1 + prose (#19..28), footer (#29).",
+      "expected_key_sequence_notes": "Title (#0) -> Authors (#1..12) -> Left col (#13..18) -> Right col (#19..28) -> Footer (#29).",
+      "simulated_baseline_order": [0, 1, 4, 2, 5, 7, 8, 6, 3, 10, 11, 30, 12, 13, 14, 15, 16, 17, 18, 29, 9, 19, 20, 21, 22, 24, 23, 25, 26, 27, 28],
+      "simulated_gated_footer_order": [0, 1, 4, 2, 5, 7, 8, 6, 3, 10, 11, 30, 12, 13, 14, 15, 16, 17, 18, 9, 19, 20, 21, 22, 24, 23, 25, 26, 27, 28, 29],
+      "baseline_discrepancies": {
+        "semantic_prose_error": 0,
+        "footer_page_number_movement": 1,
+        "figure_label_movement": 0,
+        "equation_fragment_reordering": 0,
+        "table_cell_reordering": 0,
+        "author_affiliation_reordering": 1,
+        "margin_watermark_movement": 1
+      },
+      "gated_footer_discrepancies": {
+        "semantic_prose_error": 0,
+        "footer_page_number_movement": 0,
+        "figure_label_movement": 0,
+        "equation_fragment_reordering": 0,
+        "table_cell_reordering": 0,
+        "author_affiliation_reordering": 1,
+        "margin_watermark_movement": 1
+      },
+      "notes": "Centered author Kilian Q. Weinberger (#10..12) is ambiguous ([0.40,0.57]); fixed _emit_band inserts #10,#11 before #30 watermark, #12 cleanly before #13 Abstract. Baseline still puts footer #29 between Left and Right cols."
+    },
+    {
+      "doc_id": "arxiv_1806_03822",
+      "category": "two_column",
+      "page_number": 3,
+      "heuristic_flagged_single_col_inversion": false,
+      "annotation_confidence": "high",
+      "block_count": 33,
+      "layout_summary": "Top 4-column Table 1 (#0..23 spanning header/footer, interior rows #1..22) + Caption (#24) over 2-col body (#25..29 left, #30..32 right).",
+      "expected_key_sequence_notes": "Table 1 row-by-row (#0..24) -> Left col (#25..29) -> Right col (#30..32).",
+      "simulated_baseline_order": [0, 2, 1, 5, 4, 9, 8, 7, 13, 12, 11, 17, 16, 15, 21, 20, 19, 3, 6, 10, 14, 18, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32],
+      "simulated_gated_footer_order": [0, 2, 1, 5, 4, 9, 8, 7, 13, 12, 11, 17, 16, 15, 21, 20, 19, 3, 6, 10, 14, 18, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32],
+      "baseline_discrepancies": {
+        "semantic_prose_error": 0,
+        "footer_page_number_movement": 0,
+        "figure_label_movement": 0,
+        "equation_fragment_reordering": 0,
+        "table_cell_reordering": 1,
+        "author_affiliation_reordering": 0,
+        "margin_watermark_movement": 0
+      },
+      "gated_footer_discrepancies": {
+        "semantic_prose_error": 0,
+        "footer_page_number_movement": 0,
+        "figure_label_movement": 0,
+        "equation_fragment_reordering": 0,
+        "table_cell_reordering": 1,
+        "author_affiliation_reordering": 0,
+        "margin_watermark_movement": 0
+      },
+      "notes": "Bottom 2-col body (#25..32) has zero prose errors; top Table 1 splits percentage column (#3,#6,#10,#14,#18,#22) away from row descriptions and example sentences (#2,#5,#9..)."
+    },
+    {
+      "doc_id": "arxiv_1706_03762",
+      "category": "single_column",
+      "page_number": 1,
+      "heuristic_flagged_single_col_inversion": false,
+      "annotation_confidence": "high",
+      "block_count": 20,
+      "layout_summary": "Header permission (#0,#1), Title (#2), arXiv watermark (#19), 2-row multi-col author grid (#3..13), centered Abstract heading (#14), spanning Abstract (#15), footnotes (#16,#17), NIPS footer (#18).",
+      "expected_key_sequence_notes": "Header (#0,#1) -> Title (#2) -> Authors (#3..13) -> Abstract (#14,#15) -> Footnotes (#16,#17) -> Footer (#18).",
+      "simulated_baseline_order": [0, 1, 2, 3, 5, 4, 6, 9, 7, 8, 10, 11, 12, 13, 19, 14, 15, 16, 17, 18],
+      "simulated_gated_footer_order": [0, 1, 2, 19, 3, 5, 7, 8, 4, 6, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18],
+      "baseline_discrepancies": {
+        "semantic_prose_error": 0,
+        "footer_page_number_movement": 0,
+        "figure_label_movement": 0,
+        "equation_fragment_reordering": 0,
+        "table_cell_reordering": 0,
+        "author_affiliation_reordering": 1,
+        "margin_watermark_movement": 1
+      },
+      "gated_footer_discrepancies": {
+        "semantic_prose_error": 0,
+        "footer_page_number_movement": 0,
+        "figure_label_movement": 0,
+        "equation_fragment_reordering": 0,
+        "table_cell_reordering": 0,
+        "author_affiliation_reordering": 0,
+        "margin_watermark_movement": 1
+      },
+      "notes": "Baseline prose_pair_overlap_2 false-positived Page 1 as 2-col due to author blocks; conservative gate fixes author ordering back to row-by-row."
+    },
+    {
+      "doc_id": "arxiv_1706_03762",
+      "category": "single_column",
+      "page_number": 4,
+      "heuristic_flagged_single_col_inversion": true,
+      "annotation_confidence": "high",
+      "block_count": 16,
+      "layout_summary": "Single-column attention prose (#0..12), footnote (#13,#14), centered footer '4' (#15).",
+      "expected_key_sequence_notes": "Strict top-to-bottom (#0..14) -> Footer (#15).",
+      "simulated_baseline_order": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 15, 14],
+      "simulated_gated_footer_order": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+      "baseline_discrepancies": {
+        "semantic_prose_error": 0,
+        "footer_page_number_movement": 1,
+        "figure_label_movement": 0,
+        "equation_fragment_reordering": 0,
+        "table_cell_reordering": 0,
+        "author_affiliation_reordering": 0,
+        "margin_watermark_movement": 0
+      },
+      "gated_footer_discrepancies": {
+        "semantic_prose_error": 0,
+        "footer_page_number_movement": 0,
+        "figure_label_movement": 0,
+        "equation_fragment_reordering": 0,
+        "table_cell_reordering": 0,
+        "author_affiliation_reordering": 0,
+        "margin_watermark_movement": 0
+      },
+      "notes": "Demonstrates why geometric inversion count != prose error: p.4 was flagged solely because footer #15 ('4', deadzone -> left) preceded footnote #14 (right)."
+    },
+    {
+      "doc_id": "arxiv_1706_03762",
+      "category": "single_column",
+      "page_number": 14,
+      "heuristic_flagged_single_col_inversion": true,
+      "annotation_confidence": "high",
+      "block_count": 110,
+      "layout_summary": "Attention heatmap visualization (#0..107 individual token axis word blocks), spanning caption (#108), footer (#109).",
+      "expected_key_sequence_notes": "Heatmap token labels (#0..107) -> Caption (#108) -> Footer (#109).",
+      "baseline_discrepancies": {
+        "semantic_prose_error": 0,
+        "footer_page_number_movement": 0,
+        "figure_label_movement": 1,
+        "equation_fragment_reordering": 0,
+        "table_cell_reordering": 0,
+        "author_affiliation_reordering": 0,
+        "margin_watermark_movement": 0
+      },
+      "gated_footer_discrepancies": {
+        "semantic_prose_error": 0,
+        "footer_page_number_movement": 0,
+        "figure_label_movement": 0,
+        "equation_fragment_reordering": 0,
+        "table_cell_reordering": 0,
+        "author_affiliation_reordering": 0,
+        "margin_watermark_movement": 0
+      },
+      "notes": "Zero prose paragraphs on page; heuristic flag caused exclusively by figure axis token blocks."
+    },
+    {
+      "doc_id": "arxiv_1412_6980",
+      "category": "single_column",
+      "page_number": 3,
+      "heuristic_flagged_single_col_inversion": true,
+      "annotation_confidence": "high",
+      "block_count": 39,
+      "layout_summary": "Running header (#0), prose + inline math (#1..4), Section 3 heading (#5), prose + equations (1)-(4) (#6..37), footer (#38).",
+      "expected_key_sequence_notes": "Header (#0) -> #1..4 -> Section 3 (#5) -> #6..37 -> Footer (#38).",
+      "simulated_baseline_order": [0, 1, 3, 5, 2, 4, 6, 8, 7, 10, 9, 11, 12, 13, 14, 15, 17, 19, 16, 18, 20, 25, 26, 31, 32, 23, 21, 22, 24, 27, 29, 30, 28, 33, 35, 34, 36, 37, 38],
+      "simulated_gated_footer_order": [0, 1, 2, 3, 4, 5, 6, 8, 7, 10, 12, 13, 9, 11, 14, 15, 17, 23, 19, 21, 22, 24, 16, 18, 20, 27, 29, 25, 30, 26, 28, 31, 32, 33, 35, 34, 36, 37, 38],
+      "baseline_discrepancies": {
+        "semantic_prose_error": 1,
+        "footer_page_number_movement": 0,
+        "figure_label_movement": 0,
+        "equation_fragment_reordering": 1,
+        "table_cell_reordering": 0,
+        "author_affiliation_reordering": 0,
+        "margin_watermark_movement": 0
+      },
+      "gated_footer_discrepancies": {
+        "semantic_prose_error": 0,
+        "footer_page_number_movement": 0,
+        "figure_label_movement": 0,
+        "equation_fragment_reordering": 1,
+        "table_cell_reordering": 0,
+        "author_affiliation_reordering": 0,
+        "margin_watermark_movement": 0
+      },
+      "notes": "Genuine semantic reading-order corruption under baseline: Section 3 heading (#5) jumps before earlier paragraph math (#2, #4) because L/R sorting pushes right math behind #5. Gating fixes heading/prose flow."
+    },
+    {
+      "doc_id": "arxiv_2006_11239",
+      "category": "single_column",
+      "page_number": 2,
+      "heuristic_flagged_single_col_inversion": true,
+      "annotation_confidence": "high",
+      "block_count": 42,
+      "layout_summary": "Graphical model diagram (#0..4), prose (#5..7), Section 2 Background (#8), prose + Equations (1)-(4) (#9..40), footer (#41).",
+      "expected_key_sequence_notes": "Figure 2 (#0..4) -> Prose (#5..7) -> Sec 2 (#8) -> Prose & Eqns (#9..40) -> Footer (#41).",
+      "simulated_baseline_order": [2, 1, 0, 3, 4, 5, 6, 7, 8, 9, 11, 13, 10, 15, 12, 14, 16, 18, 20, 17, 19, 21, 22, 23, 28, 25, 30, 26, 24, 29, 27, 36, 34, 32, 37, 31, 35, 33, 38, 39, 40, 41],
+      "simulated_gated_footer_order": [2, 1, 0, 3, 4, 5, 6, 7, 8, 10, 9, 11, 13, 12, 15, 14, 16, 18, 21, 17, 20, 22, 19, 23, 28, 36, 25, 30, 34, 26, 32, 24, 29, 37, 31, 27, 35, 33, 38, 39, 40, 41],
+      "baseline_discrepancies": {
+        "semantic_prose_error": 0,
+        "footer_page_number_movement": 0,
+        "figure_label_movement": 1,
+        "equation_fragment_reordering": 1,
+        "table_cell_reordering": 0,
+        "author_affiliation_reordering": 0,
+        "margin_watermark_movement": 0
+      },
+      "gated_footer_discrepancies": {
+        "semantic_prose_error": 0,
+        "footer_page_number_movement": 0,
+        "figure_label_movement": 1,
+        "equation_fragment_reordering": 1,
+        "table_cell_reordering": 0,
+        "author_affiliation_reordering": 0,
+        "margin_watermark_movement": 0
+      },
+      "notes": "Equations split into vertical sub-blocks (#24..37) causing baseline L/R banding to reorder equation tokens relative to top-to-bottom order; prose paragraphs (#5..8, #16, #23, #38) stay ordered."
+    },
+    {
+      "doc_id": "arxiv_1312_6114",
+      "category": "single_column",
+      "page_number": 2,
+      "heuristic_flagged_single_col_inversion": false,
+      "annotation_confidence": "high",
+      "block_count": 18,
+      "layout_summary": "Figure 1 (#0..3), prose (#4), Sec 2.1 (#5), prose (#6..16), footer (#17).",
+      "expected_key_sequence_notes": "Figure 1 (#0..3) -> #4 -> #5 -> #6 -> #7 -> #8..16 -> Footer (#17).",
+      "simulated_baseline_order": [1, 0, 2, 3, 4, 5, 7, 6, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17],
+      "simulated_gated_footer_order": [1, 0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17],
+      "baseline_discrepancies": {
+        "semantic_prose_error": 1,
+        "footer_page_number_movement": 0,
+        "figure_label_movement": 1,
+        "equation_fragment_reordering": 0,
+        "table_cell_reordering": 0,
+        "author_affiliation_reordering": 0,
+        "margin_watermark_movement": 0
+      },
+      "gated_footer_discrepancies": {
+        "semantic_prose_error": 0,
+        "footer_page_number_movement": 0,
+        "figure_label_movement": 1,
+        "equation_fragment_reordering": 0,
+        "table_cell_reordering": 0,
+        "author_affiliation_reordering": 0,
+        "margin_watermark_movement": 0
+      },
+      "notes": "Hidden unflagged error caught by manual inspection! Inline sentence #6 ('Let us consider some dataset...') has blk_mid_y >= spanning #7 y0 ('i=1 consisting of...'), causing baseline banding to put #7 BEFORE #6! Gating restores #6 -> #7."
+    },
+    {
+      "doc_id": "arxiv_1810_04805",
+      "category": "mixed_layout",
+      "page_number": 1,
+      "heuristic_flagged_single_col_inversion": false,
+      "annotation_confidence": "high",
+      "block_count": 12,
+      "layout_summary": "Spanning Title/Authors (#0..2), Left col Abstract/Intro (#3..7), Right col Intro (#8..10), margin watermark (#11).",
+      "expected_key_sequence_notes": "#0..2 -> #3..7 -> #8..10 (margin #11 external).",
+      "simulated_baseline_order": [0, 1, 2, 3, 4, 11, 5, 6, 7, 8, 9, 10],
+      "simulated_gated_footer_order": [0, 1, 2, 3, 4, 11, 5, 6, 7, 8, 9, 10],
+      "baseline_discrepancies": {
+        "semantic_prose_error": 0,
+        "footer_page_number_movement": 0,
+        "figure_label_movement": 0,
+        "equation_fragment_reordering": 0,
+        "table_cell_reordering": 0,
+        "author_affiliation_reordering": 0,
+        "margin_watermark_movement": 1
+      },
+      "gated_footer_discrepancies": {
+        "semantic_prose_error": 0,
+        "footer_page_number_movement": 0,
+        "figure_label_movement": 0,
+        "equation_fragment_reordering": 0,
+        "table_cell_reordering": 0,
+        "author_affiliation_reordering": 0,
+        "margin_watermark_movement": 1
+      },
+      "notes": "Textbook mixed-layout Page 1 reconstructed cleanly except vertical arXiv watermark (#11) inserted between Abstract paragraphs #4 and #5."
+    },
+    {
+      "doc_id": "arxiv_1907_11692",
+      "category": "mixed_layout",
+      "page_number": 1,
+      "heuristic_flagged_single_col_inversion": false,
+      "annotation_confidence": "high",
+      "block_count": 17,
+      "layout_summary": "7 spanning title/author/affiliation header blocks (#1..7), margin watermark (#0), Left col (#8..12), Right col (#13..16).",
+      "expected_key_sequence_notes": "#1..7 -> #8..12 -> #13..16 (margin #0 external).",
+      "simulated_baseline_order": [1, 2, 3, 4, 5, 6, 7, 0, 8, 9, 10, 11, 12, 13, 14, 15, 16],
+      "simulated_gated_footer_order": [1, 2, 3, 4, 5, 6, 7, 0, 8, 9, 10, 11, 12, 13, 14, 15, 16],
+      "baseline_discrepancies": {
+        "semantic_prose_error": 0,
+        "footer_page_number_movement": 0,
+        "figure_label_movement": 0,
+        "equation_fragment_reordering": 0,
+        "table_cell_reordering": 0,
+        "author_affiliation_reordering": 0,
+        "margin_watermark_movement": 1
+      },
+      "gated_footer_discrepancies": {
+        "semantic_prose_error": 0,
+        "footer_page_number_movement": 0,
+        "figure_label_movement": 0,
+        "equation_fragment_reordering": 0,
+        "table_cell_reordering": 0,
+        "author_affiliation_reordering": 0,
+        "margin_watermark_movement": 1
+      },
+      "notes": "All 7 full-width Page-1 header blocks detected as spanning; body text ordered cleanly with zero prose errors; only vertical margin watermark #0 enters Left col top."
+    },
+    {
+      "doc_id": "arxiv_1910_03771",
+      "category": "mixed_layout",
+      "page_number": 3,
+      "heuristic_flagged_single_col_inversion": false,
+      "annotation_confidence": "medium",
+      "block_count": 28,
+      "layout_summary": "Top spanning Table (#0..5), Middle 2-panel architecture diagram Figure 2 (#6..20 left diagram, #21..26 right diagram), Bottom spanning caption (#27).",
+      "expected_key_sequence_notes": "Table rows (#0..5) -> Left Diagram (#6..20) -> Right Diagram (#21..26) -> Caption (#27).",
+      "simulated_baseline_order": [0, 1, 2, 3, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 4, 5, 23, 21, 22, 24, 25, 26, 27],
+      "simulated_gated_footer_order": [0, 1, 2, 3, 4, 5, 6, 23, 7, 8, 9, 21, 10, 11, 22, 12, 13, 14, 24, 15, 25, 16, 26, 17, 18, 19, 20, 27],
+      "baseline_discrepancies": {
+        "semantic_prose_error": 0,
+        "footer_page_number_movement": 0,
+        "figure_label_movement": 0,
+        "equation_fragment_reordering": 0,
+        "table_cell_reordering": 1,
+        "author_affiliation_reordering": 0,
+        "margin_watermark_movement": 0
+      },
+      "gated_footer_discrepancies": {
+        "semantic_prose_error": 0,
+        "footer_page_number_movement": 0,
+        "figure_label_movement": 1,
+        "equation_fragment_reordering": 0,
+        "table_cell_reordering": 0,
+        "author_affiliation_reordering": 0,
+        "margin_watermark_movement": 0
+      },
+      "notes": "Baseline misplaces table sub-cells #4,#5 into Right diagram; conservative gate treats whole page as single-col, fixing #4,#5 but interleaving Left and Right diagram panels."
+    },
+    {
+      "doc_id": "arxiv_2103_00020",
+      "category": "mixed_layout",
+      "page_number": 2,
+      "heuristic_flagged_single_col_inversion": false,
+      "annotation_confidence": "high",
+      "block_count": 54,
+      "layout_summary": "Running header (#0 spanning), 2-panel Figure 1 (#1..46) + Caption (#47,#48 spanning), bottom 2-col body (#49..51 left, #52..53 right).",
+      "expected_key_sequence_notes": "Header (#0) -> Figure 1 (#1..46) -> Caption (#47,#48) -> Left body (#49..51) -> Right body (#52..53).",
+      "simulated_baseline_order": [0, 8, 20, 21, 13, 12, 10, 11, 22, 43, 23, 14, 36, 24, 15, 5, 1, 38, 16, 2, 6, 39, 9, 17, 3, 7, 40, 44, 18, 4, 41, 42, 37, 45, 19, 25, 27, 29, 26, 30, 28, 32, 31, 46, 33, 34, 35, 47, 48, 49, 50, 51, 52, 53],
+      "simulated_gated_footer_order": [0, 8, 20, 21, 13, 12, 10, 11, 22, 43, 23, 14, 36, 24, 15, 5, 1, 38, 16, 2, 6, 39, 9, 17, 3, 7, 40, 44, 18, 4, 41, 42, 37, 45, 19, 25, 27, 29, 26, 30, 28, 32, 31, 46, 33, 34, 35, 47, 48, 49, 50, 51, 52, 53],
+      "baseline_discrepancies": {
+        "semantic_prose_error": 0,
+        "footer_page_number_movement": 0,
+        "figure_label_movement": 1,
+        "equation_fragment_reordering": 0,
+        "table_cell_reordering": 0,
+        "author_affiliation_reordering": 0,
+        "margin_watermark_movement": 0
+      },
+      "gated_footer_discrepancies": {
+        "semantic_prose_error": 0,
+        "footer_page_number_movement": 0,
+        "figure_label_movement": 1,
+        "equation_fragment_reordering": 0,
+        "table_cell_reordering": 0,
+        "author_affiliation_reordering": 0,
+        "margin_watermark_movement": 0
+      },
+      "notes": "Bottom prose band (#49..53) perfectly separated from Figure 1 by spanning caption (#47,#48); deadzone capture inside Figure 1 only affects plot word labels ('plane','car','dog')."
+    },
+    {
+      "doc_id": "arxiv_2103_00020",
+      "category": "mixed_layout",
+      "page_number": 27,
+      "heuristic_flagged_single_col_inversion": false,
+      "annotation_confidence": "high",
+      "block_count": 29,
+      "layout_summary": "Running header (#0 spanning), Left col Conclusion & Acknowledgments (#1..5), Right col References (#6..28).",
+      "expected_key_sequence_notes": "#0 -> #1..5 -> #6..28.",
+      "simulated_baseline_order": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28],
+      "simulated_gated_footer_order": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28],
+      "baseline_discrepancies": {
+        "semantic_prose_error": 0,
+        "footer_page_number_movement": 0,
+        "figure_label_movement": 0,
+        "equation_fragment_reordering": 0,
+        "table_cell_reordering": 0,
+        "author_affiliation_reordering": 0,
+        "margin_watermark_movement": 0
+      },
+      "gated_footer_discrepancies": {
+        "semantic_prose_error": 0,
+        "footer_page_number_movement": 0,
+        "figure_label_movement": 0,
+        "equation_fragment_reordering": 0,
+        "table_cell_reordering": 0,
+        "author_affiliation_reordering": 0,
+        "margin_watermark_movement": 0
+      },
+      "notes": "Clean 2-column transition from Section 9 Conclusion + Acknowledgments into References with zero discrepancies."
+    }
+  ],
+  "summary_totals": {
+    "annotated_pages": 16,
+    "by_category": {
+      "two_column": 5,
+      "single_column": 6,
+      "mixed_layout": 5
+    },
+    "baseline_pages_with_semantic_prose_error": 2,
+    "baseline_pages_with_footer_movement": 4,
+    "baseline_pages_with_non_prose_discrepancies_only": 13,
+    "baseline_pages_with_zero_discrepancies": 1,
+    "gated_footer_pages_with_semantic_prose_error": 1
+  }
+}

@@ -68,3 +68,6 @@ models/
 *.tmp
 *.bak
 *.swp
+
+# Experiment corpus binaries (copyrighted/third-party PDFs downloaded reproducibly via fetch_arxiv.py)
+experiments/layout_reconnaissance/corpus/pdfs/*.pdf
