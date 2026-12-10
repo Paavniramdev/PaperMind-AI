@@ -164,7 +164,7 @@ def _require_pdf_signature(prefix: bytes, source_name: str) -> None:
 
 def _open_document(data: bytes, source_name: str) -> pymupdf.Document:
     try:
-        return pymupdf.open(stream=data, filetype="pdf")
+        return pymupdf.open(stream=data, filetype="pdf")  # type: ignore[no-untyped-call]
     except _OPEN_ERRORS as exc:
         raise CorruptPDFException(f"{source_name!r} could not be parsed as a PDF: {exc}") from exc
 
@@ -195,10 +195,11 @@ def validate_pdf_bytes(
         if page_count < limits.min_page_count:
             raise EmptyDocumentException(f"{source_name!r} contains no pages.")
         page_char_counts = tuple(
-            len(document.load_page(index).get_text()) for index in range(page_count)
+            len(document.load_page(index).get_text())  # type: ignore[no-untyped-call]
+            for index in range(page_count)
         )
     finally:
-        document.close()
+        document.close()  # type: ignore[no-untyped-call]
 
     report = build_validation_report(source_name, page_char_counts, limits)
     if report.is_scanned:
